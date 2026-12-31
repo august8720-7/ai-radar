@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-radar"
+version = "1.0.0"
+description = "A local-first Chinese research desk with live feeds and signed Feishu alerts"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.6,<3",
+    "PyYAML>=6.0,<7",
+    "feedparser>=6,<7",
+    "fastapi>=0.110,<1",
+    "uvicorn>=0.29,<1",
+    "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+finance-radar = "ai_radar.finance.__main__:main"
+
+[tool.setuptools.package-data]
+"ai_radar.finance" = ["static/*", "judge.mjs"]
+
+[tool.setuptools.packages.find]
+include = ["ai_radar*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,15 @@
+# 可直接启动。在网页中编辑关注，修改自动保存在本机。
+# 此处公司、人物和模型均为虚构示例。方向是通用主题。
+watch:
+  companies:
+    - {id: example, name: 岚川科技, aliases: [ExampleLab]}
+  people:
+    - {id: founder, name: 林明远, company: example, requires_subject: true}
+  models:
+    - {id: model, name: CloudLine, company: example}
+  keywords:
+    - {id: chips, name: 半导体, pattern: 芯片}
+    - {id: storage, name: 新型储能, pattern: 储能}
+    - {id: models, name: 人工智能, pattern: 大模型}
+    - {id: rates, name: 货币政策, pattern: 央行}
+  exclude: [校招, 促销, 优惠券]

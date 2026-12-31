@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a7763">
+  <title>投研雷达 · 关注动态</title>
+  <link rel="icon" href="/assets/radar.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/desk.css">
+  <script type="module" src="/assets/desk.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#feed">跳到动态</a>
+<div class="frame">
+  <header class="top">
+    <button id="menu" class="iconbtn small-screen" data-act="menu" aria-label="打开导航" data-icon="menu"></button>
+    <a href="/" class="logo"><img src="/assets/radar.svg" alt="" width="34" height="34">投研雷达</a>
+    <form id="search" role="search" autocomplete="off">
+      <label for="query" data-icon="search" aria-label="搜索"></label>
+      <input id="query" type="search" placeholder="搜索公司、人物、模型、方向" maxlength="80" spellcheck="false" aria-label="搜索动态">
+      <kbd>/</kbd><button type="submit" class="searchbtn" title="检索新闻、公告和研报" aria-label="投研检索">投研检索</button>
+    </form>
+    <div class="tools">
+      <button class="health" data-act="health" id="health" aria-label="查看数据源和延迟"><span class="dot"></span><span id="state">连接中</span></button>
+      <time id="clock" title="北京时间"></time>
+      <button class="iconbtn" data-act="check" data-icon="refresh" title="检查更新" aria-label="检查更新"></button>
+      <button class="iconbtn" id="theme" data-act="theme" data-icon="moon" title="切换主题" aria-label="切换主题"></button>
+      <button class="iconbtn" data-act="settings" data-icon="settings" title="阅读设置" aria-label="阅读设置"></button>
+    </div>
+  </header>
+  <button id="veil" aria-label="收起导航" data-act="menu" hidden></button>
+  <aside id="nav" aria-label="主导航">
+    <div class="navscroll">
+      <nav id="sections"></nav>
+      <button class="background" aria-label="后台与飞书" data-act="background" id="background" hidden><i data-icon="bell"></i><span>后台与飞书</span><b></b></button>
+      <div class="navhead"><button data-act="manage">我的关注<span id="totalWatch"></span></button>
+        <button class="iconbtn" data-icon="plus" data-act="add" title="添加关注" aria-label="添加关注"></button></div>
+      <div id="topics"></div>
+      <button class="manage" data-act="manage"><i data-icon="sliders"></i>管理关注</button>
+    </div>
+    <div class="navfoot" id="navfoot"><button data-act="health"><i data-icon="radio"></i>来源与时效</button></div>
+  </aside>
+  <main>
+    <div class="workspace">
+      <div id="warnings" role="status"></div>
+      <div class="titlebar">
+        <h1 id="title">关注动态</h1>
+        <span class="small" id="count"></span>
+        <div class="end" id="titleTools"></div>
+      </div>
+      <div id="research" hidden></div>
+      <div id="tabs" class="tabs" aria-label="分类"></div>
+      <div class="filters" id="filters"></div>
+      <div id="arrivals" hidden></div>
+      <div id="notice" hidden></div>
+      <div id="feed" tabindex="-1" aria-label="动态时间线" aria-busy="true">
+        <div class="loading">正在读取本机快照…</div>
+      </div>
+      <div id="more"></div>
+    </div>
+    <aside id="context" aria-label="市场与关注概况"></aside>
+  </main>
+</div>
+<dialog id="panel" aria-labelledby="paneltitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<button id="toTop" class="iconbtn" data-act="top" title="回到顶部" aria-label="回到顶部" data-icon="up" hidden></button>
+<noscript>请在浏览器中启用脚本后打开投研雷达。</noscript>
+</body>
+</html>
